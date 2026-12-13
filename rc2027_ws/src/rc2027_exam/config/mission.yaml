@@ -1,0 +1,30 @@
+# 方向 A · 任务节点（自研 A* + 纯跟踪 + 激光安全层）参数
+student_lidar_mission:
+  ros__parameters:
+    use_sim_time: true
+
+    # ---- 速度（必须落在底盘限幅内：linear[-0.6,1.0] angular[-2.2,2.2]）----
+    max_linear: 0.45
+    min_linear: 0.12
+    max_angular: 1.60
+
+    # ---- 路径跟踪 ----
+    lookahead: 0.45           # 纯跟踪前视距离，通道宽 1.8 m，0.45 比较跟手
+    goal_tolerance: 0.15      # 到点判定半径
+    deviation_limit: 0.45     # 偏离路径超过它触发重规划
+    replan_period: 2.0
+
+    # ---- 规划 ----
+    inflation_radius: 0.32    # 在占用栅格上的膨胀半径（车半宽 0.305）
+    robot_clearance: 0.30     # 规划时要求的最小离墙距离
+
+    # ---- 激光安全层（红块不在静态地图里，只能靠这里避）----
+    front_half_angle: 0.60    # 只看前向 ±34°
+    obstacle_slow_distance: 0.45
+    obstacle_stop_distance: 0.32
+    obstacle_hard_distance: 0.20
+
+    # ---- 异常 ----
+    pose_timeout: 0.60
+    mission_timeout: 900.0
+    status_period: 0.10

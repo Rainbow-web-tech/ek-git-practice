@@ -1,0 +1,61 @@
+# 方向 A · 定位参数（nav2_bringup/localization_launch.py 直接加载本文件）
+# 结构：amcl 段给 nav2_amcl，map_server 段给 nav2_map_server。
+# 帧名全部对齐底盘真实 TF：map -> exam_odom -> exam_base_footprint。
+amcl:
+  ros__parameters:
+    use_sim_time: true
+
+    # 里程计噪声模型（差速）。真值不可用，靠这三个值吸收轮式打滑。
+    alpha1: 0.15
+    alpha2: 0.15
+    alpha3: 0.15
+    alpha4: 0.15
+    alpha5: 0.15
+
+    base_frame_id: exam_base_footprint
+    odom_frame_id: exam_odom
+    global_frame_id: map
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    tf_broadcast: true
+    transform_tolerance: 1.0
+
+    scan_topic: /exam/scan
+    map_topic: /map
+
+    # 激光模型：迷宫是规则直角墙，likelihood_field 比 beam 模型稳
+    laser_model_type: likelihood_field
+    laser_min_range: 0.15
+    laser_max_range: 12.0
+    laser_likelihood_max_dist: 2.0
+    sigma_hit: 0.2
+    lambda_short: 0.1
+    max_beams: 90
+
+    # 粒子数：170x170 的小图，2000 上限足够，再多只加 CPU 不加精度
+    min_particles: 500
+    max_particles: 2000
+    pf_err: 0.05
+    pf_z: 0.99
+    resample_interval: 1
+    recovery_alpha_slow: 0.0
+    recovery_alpha_fast: 0.0
+
+    update_min_d: 0.10
+    update_min_a: 0.10
+    save_pose_rate: 0.5
+
+    # 起点即建图原点，直接给初值，省掉一次全局定位收敛
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    # 真正的路径由 launch 的 map:= 参数覆盖，这里必须留空键
+    yaml_filename: ""
+    topic_name: map
+    frame_id: map
