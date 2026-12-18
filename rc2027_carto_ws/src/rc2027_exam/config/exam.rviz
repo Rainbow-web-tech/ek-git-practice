@@ -103,7 +103,7 @@ Visualization Manager:
     - Class: rviz_default_plugins/Measure
     - Class: rviz_default_plugins/SetGoal
       Topic:
-        Value: /exam/nav/goal
+        Value: /goal_pose
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
